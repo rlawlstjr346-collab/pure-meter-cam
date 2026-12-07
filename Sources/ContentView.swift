@@ -296,7 +296,7 @@ struct ContentView: View {
                 .padding(.horizontal, 9)
                 .padding(.vertical, 6)
                 .background(Capsule().fill(Color.black.opacity(0.38)))
-                .overlay(Capsule().stroke(active ? ChassisSkin.shutterYellowTop.opacity(0.45) : .clear, lineWidth: 0.8))
+                .overlay(Capsule().stroke(active ? ChassisSkin.shutterYellowTop.opacity(0.45) : Color.clear, lineWidth: 0.8))
         }
     }
 
@@ -519,7 +519,7 @@ struct ContentView: View {
                 .foregroundColor(active ? ChassisSkin.shutterYellowTop : ChassisSkin.counterCream.opacity(0.85))
                 .padding(.horizontal, active ? 8 : 6)
                 .padding(.vertical, 4)
-                .background(Capsule().fill(active ? Color.white.opacity(0.16) : .clear))
+                .background(Capsule().fill(active ? Color.white.opacity(0.16) : Color.clear))
         }
     }
 

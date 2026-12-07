@@ -2,6 +2,7 @@ import SwiftUI
 import Metal
 import MetalKit
 import CoreVideo
+import QuartzCore
 
 final class MetalAssistRenderer: NSObject, MTKViewDelegate {
     private let device: MTLDevice?
@@ -151,7 +152,7 @@ final class MetalAssistRenderer: NSObject, MTKViewDelegate {
         if (zebraOn > 0.5) {
             float luma = sampleLuma(yTex, s, in.uv, rotLandscape);
             if (luma >= zebraThresh) {
-                float diag = fmod(in.position.x + in.position.y - timeSec * 28.0, 12.0);
+                float diag = fmod(fmod(in.position.x + in.position.y - timeSec * 28.0, 12.0) + 12.0, 12.0);
                 if (diag < 6.0) {
                     outColor = float3(0.96, 0.40, 0.18);
                     outAlpha = 0.86;
@@ -184,7 +185,7 @@ final class MetalAssistRenderer: NSObject, MTKViewDelegate {
         super.init()
 
         guard let dev = dev else { return }
-        CVMetalTextureCacheCreate(kCFAllocatorDefault, nil, dev, nil, &textureCache)
+        _ = CVMetalTextureCacheCreate(kCFAllocatorDefault, nil, dev, nil, &textureCache)
 
         do {
             let library = try dev.makeLibrary(source: Self.mslSource, options: nil)

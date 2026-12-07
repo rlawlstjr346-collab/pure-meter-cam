@@ -7,6 +7,7 @@ import Vision
 import Photos
 import UIKit
 import Combine
+import QuartzCore
 
 enum PhysicalLensModule: String {
     case ultraWide
@@ -398,14 +399,9 @@ final class CameraEngine: NSObject, ObservableObject, AVCaptureVideoDataOutputSa
             }
         } catch {}
 
-        if let conn = videoDataOutput.connection(with: .video) {
-            if #available(iOS 17.0, *) {
-                if conn.isVideoRotationAngleSupported(90) {
-                    conn.videoRotationAngle = 90
-                }
-            } else if conn.isVideoOrientationSupported {
-                conn.videoOrientation = .portrait
-            }
+        if let conn = videoDataOutput.connection(with: .video),
+           conn.isVideoRotationAngleSupported(90) {
+            conn.videoRotationAngle = 90
         }
 
         do {
@@ -708,7 +704,7 @@ final class CameraEngine: NSObject, ObservableObject, AVCaptureVideoDataOutputSa
             let handler = VNImageRequestHandler(cvPixelBuffer: pixelBuffer, orientation: .up, options: [:])
             do {
                 try handler.perform([req])
-                guard let obs = req.results?.first as? VNSaliencyImageObservation else { return }
+                guard let obs = req.results?.first else { return }
                 let map = obs.pixelBuffer
                 CVPixelBufferLockBaseAddress(map, .readOnly)
                 defer { CVPixelBufferUnlockBaseAddress(map, .readOnly) }
